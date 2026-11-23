@@ -571,7 +571,7 @@ button, a, summary, [role="button"] { touch-action: manipulation; }
 .log-btn:active { transform: scale(.97); }
 .log-btn-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .log-btn-main { font-family: var(--display); font-weight: 800; font-size: clamp(38px, 7vw, 52px); line-height: .92; letter-spacing: .01em; text-transform: uppercase; }
-.log-btn-sub { font-size: 15px; font-weight: 600; letter-spacing: 0; line-height: 1.25; opacity: .92; }
+.log-btn-sub { font-size: 15px; font-weight: 600; letter-spacing: 0; line-height: 1.4; opacity: .92; }
 .log-btn svg { width: 48px; height: 48px; flex: none; }
 .log-btn svg circle { fill: var(--accent-ink); }
 .log-btn svg path { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
