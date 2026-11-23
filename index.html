@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="css/app.css?v=42">
+<link rel="stylesheet" href="css/app.css?v=43">
 </head>
 <body data-view="menu">
 
@@ -93,7 +93,8 @@
           <div class="mm-win-copy">
             <h2>All pairs found</h2>
             <p class="mm-win-score" id="mm-winScore"></p>
-            <p class="hint">Scan the code to log your score and enter the draw for REBEL merch.</p>
+            <p class="hint">Tap the button, then paste your score into the form to enter the draw for REBEL merch.</p>
+            <a class="log-btn" id="mm-qrLink" href="https://rebel.typeform.com/to/MnuskhU7?typeform-source=qrcode-button" target="_blank" rel="noopener"><span class="log-btn-text"><span class="log-btn-main">Log my score</span><span class="log-btn-sub">Your score is automatically copied into your clipboard</span></span><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M17 24h14m-6-7l7 7-7 7"/></svg></a>
             <div class="mm-double">
               <p class="note double">Double your chances in the raffle. Play a short game about Hypertension or Diabetes facts.</p>
               <div class="row">
@@ -103,7 +104,7 @@
             </div>
             <button class="mm-go ghost" id="mm-again" type="button">Play again</button>
           </div>
-          <a class="qr" id="mm-qrLink" href="https://rebel.typeform.com/to/MnuskhU7?typeform-source=qrcode-button" target="_blank" rel="noopener"><img src="assets/qr-score.svg" alt="QR code to log your score and enter the raffle" width="260" height="260"><i class="qe t" aria-hidden="true">You can click the QR code</i><i class="qe b" aria-hidden="true">You can click the QR code</i><i class="qe l" aria-hidden="true">You can click the QR code</i><i class="qe r" aria-hidden="true">You can click the QR code</i><span class="qr-cap">On a phone? Tap the code to open the score and raffle form.</span></a>
+          
         </div>
       </div>
     </div>
@@ -154,11 +155,11 @@
         </div>
         <div class="col qr-col">
           <div class="count">REBEL merch raffle</div>
-          <h2 class="h2">Scan to enter the raffle</h2>
-          <p class="hint">Scan the code to log your score and enter the draw for REBEL merch.</p>
+          <h2 class="h2">Enter the raffle</h2>
+          <p class="hint">Tap the button, then paste your score into the form to enter the draw for REBEL merch.</p>
           <ul class="log-scores" id="q-logScores"></ul>
           <div class="qr-row">
-            <a class="qr" id="q-qrLink" href="#" target="_blank" rel="noopener"></a>
+            <a class="log-btn" id="q-qrLink" href="#" target="_blank" rel="noopener"></a>
             <div class="double-box">
               <button class="btn purple" id="q-double" type="button">Double your entries</button>
               <p class="hint small" id="q-doubleNote">Sign up for the free REBEL Prevention Program to double your chances.</p>
@@ -174,9 +175,9 @@
 
     <dialog class="sheet" id="q-sheet" aria-labelledby="q-sheetTitle">
       <div class="sheet-in">
-        <h2 class="h2" id="q-sheetTitle">Scan to sign up</h2>
+        <h2 class="h2" id="q-sheetTitle">Prevention Program</h2>
         <p class="hint" id="q-sheetText"></p>
-        <a class="qr" id="q-progLink" href="#" target="_blank" rel="noopener"></a>
+        <a class="log-btn" id="q-progLink" href="#" target="_blank" rel="noopener"></a>
         <button class="btn purple" id="q-sheetDone" type="button" hidden>Done signing up? Your entries are now doubled!</button>
         <button class="btn ghost" id="q-sheetClose" type="button">Not now</button>
       </div>
@@ -220,11 +221,11 @@
 
 <footer>REBEL, PH HR Health and Wellbeing.</footer>
 
-<script src="js/content.js?v=42"></script>
-<script src="js/core.js?v=42"></script>
-<script src="js/memory.js?v=42"></script>
-<script src="js/quiz.js?v=42"></script>
-<script src="js/app.js?v=42"></script>
+<script src="js/content.js?v=43"></script>
+<script src="js/core.js?v=43"></script>
+<script src="js/memory.js?v=43"></script>
+<script src="js/quiz.js?v=43"></script>
+<script src="js/app.js?v=43"></script>
 <script>
 if('serviceWorker' in navigator){
   var hadSW=!!navigator.serviceWorker.controller;

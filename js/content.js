@@ -12,8 +12,7 @@ window.REBEL_CONTENT = {
       { max: 5, name: "Pressure Spotter", text: "You caught a lot of it. A few myths slipped through, and you now have the answers." },
       { max: 7, name: "Numbers Master", text: "You know your numbers. Pass it on to someone who doesn't." }
     ],
-    program: { qr: "assets/qr-hypertension.svg", url: "https://rebel.typeform.com/Accenture?utm_source=OCT19BOOTH", name: "hypertension", abbr: "HP", label: "REBEL Hypertension Prevention Program" },
-    qr: "assets/qr-score.svg",
+    program: { blurb: "1:1 coaching with a REBEL Coach to help you understand and manage your blood pressure.", url: "https://rebel.typeform.com/Accenture?utm_source=OCT19BOOTH", name: "hypertension", abbr: "HP", label: "REBEL Hypertension Prevention Program" },
     qrUrl: "https://rebel.typeform.com/to/MnuskhU7?typeform-source=qrcode-button",
     cta: {
       title: "Know your numbers early",
@@ -68,8 +67,7 @@ window.REBEL_CONTENT = {
       { max: 5, name: "Sugar Sleuth", text: "You spotted a lot of it. A few myths slipped through, and you now have the answers." },
       { max: 7, name: "Glucose Genius", text: "You know your stuff. Pass it on to someone who doesn't." }
     ],
-    program: { qr: "assets/qr-diabetes.svg", url: "https://rebel.typeform.com/acndiabetes?utm_source=OCT19BOOTH", name: "diabetes", abbr: "DP", label: "REBEL Diabetes Prevention Program" },
-    qr: "assets/qr-score.svg",
+    program: { blurb: "Weekly 1:1 coaching with a REBEL Coach, plus nutrition guidance and daily blood sugar tracking.", url: "https://rebel.typeform.com/acndiabetes?utm_source=OCT19BOOTH", name: "diabetes", abbr: "DP", label: "REBEL Diabetes Prevention Program" },
     qrUrl: "https://rebel.typeform.com/to/MnuskhU7?typeform-source=qrcode-button",
     cta: {
       title: "Early action starts with a number",

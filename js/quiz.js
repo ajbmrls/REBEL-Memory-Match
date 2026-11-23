@@ -436,10 +436,9 @@
     lastScore = score;
     renderScores();
     renderDouble();
-    var link = $("q-qrLink"); link.href = topic.qrUrl; link.innerHTML = "";
+    var link = $("q-qrLink"); link.href = topic.qrUrl;
     link.onclick = function (e) { e.preventDefault(); RB.copyAndGo(topic.qrUrl, scoreString()); };
-    link.appendChild(images.score || makeQr(topic.qr, "QR code to log your score and enter the raffle"));
-    link.appendChild(el("span", "qr-cap", SCORE_CAP)); edges(link);
+    bigButton(link, "Log my score", "Your score is automatically copied into your clipboard");
     var steps = $("q-steps"); steps.innerHTML = "";
     cta.links.forEach(function (l) {
       var a = el("a"); a.href = l.href; a.target = "_blank"; a.rel = "noopener";
@@ -453,20 +452,15 @@
     RB.send(row);
   }
 
-  // QR images are created as soon as a quiz opens, so they are loaded and decoded before anyone taps for them.
-  var images = {};
-  function makeQr(src, alt) { var im = el("img"); im.decoding = "sync"; im.src = src; im.alt = alt; im.width = 260; im.height = 260; return im; }
-  function preload() {
-    images.program = makeQr(topic.program.qr, "QR code to sign up for the free " + topic.program.label);
-    images.score = makeQr(topic.qr, "QR code to log your score and enter the raffle");
+  // A big button: main line, small line, arrow. Used for logging the score and for the program sign-up.
+  function bigButton(link, main, sub) {
+    link.innerHTML = "";
+    var txt = el("span", "log-btn-text");
+    txt.appendChild(el("span", "log-btn-main", main));
+    txt.appendChild(el("span", "log-btn-sub", sub));
+    link.appendChild(txt);
+    link.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M17 24h14m-6-7l7 7-7 7"/></svg>');
   }
-
-  // A bold frame around each QR that says it can be clicked, on all four sides.
-  function edges(link) {
-    ["t", "b", "l", "r"].forEach(function (s) { var i = el("i", "qe " + s, "You can click the QR code"); i.setAttribute("aria-hidden", "true"); link.appendChild(i); });
-  }
-  var SCORE_CAP = "On a phone? Tap the code to open the score and raffle form.";
-  var PROGRAM_CAP = "On a phone? Tap the code to open the sign-up form.";
 
   function free(t) { return el("strong", "free", t); }   // highlights the free part of the offer
 
@@ -492,22 +486,23 @@
     b.disabled = doubled; b.classList.toggle("doubled", doubled);
     b.textContent = doubled ? "\u2713 Entries doubled" : "Double your entries";
     var dn = $("q-doubleNote"); dn.textContent = "";
-    if (doubled) dn.append("Your entries are doubled. Scan the code to log your score.");
+    if (doubled) dn.append("Your entries are doubled. Tap Log my score to send it in.");
     else dn.append("Sign up for the ", free("free"), " " + topic.program.label + " to double your chances.");
   }
   var sheet = $("q-sheet");
   function openSheet() {
     var p = topic.program;
     var st = $("q-sheetText"); st.textContent = "";
-    st.append("Scan the code to sign up for the ", free("free"), " " + p.label + ".");
+    $("q-sheetTitle").textContent = p.label.replace(/^REBEL /, "");
+    var pills = el("span", "prog-pills"); pills.append(free("free"), free("limited slots"));
+    st.append(pills, el("span", "prog-copy", p.blurb));
     $("q-sheetDone").hidden = true;   // only appears once they have opened the sign-up form
-    var l = $("q-progLink"); l.href = p.url; l.innerHTML = "";
+    var l = $("q-progLink"); l.href = p.url;
+    bigButton(l, "Sign up now", "Opens the sign-up form");
     l.onclick = function () {
       st.textContent = "Finish the form, then come back here and tap done.";
       $("q-sheetDone").hidden = false;
     };
-    l.appendChild(images.program || makeQr(p.qr, "QR code to sign up for the free " + p.label));   // already loaded by open()
-    l.appendChild(el("span", "qr-cap", PROGRAM_CAP)); edges(l);
     sheet.showModal();
     // The sheet grows out of the button that opened it.
     var r = $("q-double").getBoundingClientRect(), s = sheet.getBoundingClientRect();
@@ -524,7 +519,7 @@
 
   function open(id, carry) {
     topic = CONTENT[id];
-    carried = carry || null; doubled = false; closeSheet(); preload();
+    carried = carry || null; doubled = false; closeSheet();
     state = { r: 0, pts: [], extra: {}, sid: RB.newId() };
     keyHandler = null;
     $("q-when").textContent = topic.when;
