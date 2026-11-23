@@ -588,3 +588,6 @@ button, a, summary, [role="button"] { touch-action: manipulation; }
 .mm-win .log-btn { width: 100%; }
 .mm-win .log-btn-main { font-size: clamp(34px, 5vw, 46px); }
 @media (max-width: 880px) { .mm-win .mm-win-copy { margin-top: auto; } }
+
+/* iOS: no double-tap zoom anywhere. html gets "manipulation" (iOS honors it) under the body's pan-y rule. */
+html { touch-action: manipulation; }

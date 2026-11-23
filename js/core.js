@@ -6,10 +6,37 @@
   RB.CONFIG = { endpoint: "" };
 
   // iOS Safari ignores user-scalable=no, so block pinch gestures directly.
+  // If the page is already zoomed in (it can still happen), pinching is allowed so people can zoom back out.
+  function zoomed() { return !!(window.visualViewport && visualViewport.scale > 1.01); }
   ["gesturestart", "gesturechange", "gestureend"].forEach(function (t) {
-    document.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false });
+    document.addEventListener(t, function (e) { if (!zoomed()) e.preventDefault(); }, { passive: false });
   });
-  document.addEventListener("touchmove", function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  document.addEventListener("touchmove", function (e) { if (e.touches && e.touches.length > 1 && !zoomed()) e.preventDefault(); }, { passive: false });
+
+  // iOS zooms in on a quick second tap. Swallow the zoom but keep the tap: a quick second tap on a button still presses it.
+  var lastTouchEnd = 0;
+  document.addEventListener("touchend", function (e) {
+    var now = Date.now(), quick = now - lastTouchEnd < 350;
+    lastTouchEnd = now;
+    if (!quick || (e.touches && e.touches.length)) return;
+    var t = e.target && e.target.closest ? e.target : null;
+    if (t && t.closest("input, textarea, select")) return;
+    e.preventDefault();
+    var hit = t && t.closest("button, a, [role='button'], label");
+    if (hit && !hit.disabled) hit.click();
+  }, { passive: false });
+
+  // If a zoom slipped through anyway, snap the page back to normal size.
+  if (window.visualViewport) {
+    visualViewport.addEventListener("resize", function () {
+      if (!zoomed()) return;
+      var m = document.querySelector('meta[name="viewport"]');
+      if (!m) return;
+      var c = m.getAttribute("content");
+      m.setAttribute("content", "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1");
+      setTimeout(function () { m.setAttribute("content", c); }, 400);
+    });
+  }
 
   RB.$ = function (id) { return document.getElementById(id); };
   RB.el = function (tag, cls, text) {
